@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreadSplit Studio — Smart X Thread Splitter with Exact 280 Weighted Char Count</title>
+  <meta name="description" content="Split long drafts into perfectly sized X (Twitter) threads with exact CJK + English 280 weighted character counting. 100% browser-side, zero signup." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">T</div>
+      <div>
+        <span class="brand-name">ThreadSplit Studio</span>
+        <span class="badge-free" id="planBadge">FREE</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="openLicenseBtn">Have a Pro Key?</button>
+      <a class="btn-pro" id="buyProLink" href="https://wshuai4.gumroad.com/l/threadsplit-pro" target="_blank" rel="noopener">Unlock Pro — $9 Lifetime</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Editor & Controls -->
+    <section class="panel controls">
+      <div class="control-group">
+        <div class="label-row">
+          <label for="draftInput">Draft Text (Use <code>---</code> for manual break)</label>
+          <div class="save-meta">
+            <span class="saved-pill" id="savedBadge" title="Stored only in your browser's localStorage">✓ Auto-saved locally</span>
+            <button type="button" class="btn-link" id="loadDemoBtn">Demo</button>
+            <button type="button" class="btn-link" id="resetDraftBtn">Reset</button>
+          </div>
+        </div>
+        <textarea id="draftInput" rows="13" placeholder="Paste your long note, article, or bilingual Chinese + English draft here..."></textarea>
+        <div class="draft-stats" id="draftStats">0 weighted chars · 0 tweets</div>
+      </div>
+
+      <div class="control-group">
+        <label>Numbering Format <span class="hint">(🔒 = Pro)</span></label>
+        <div class="segmented-grid" id="numberingGroup">
+          <button type="button" class="seg active" data-fmt="slash">1/N</button>
+          <button type="button" class="seg" data-fmt="none">None</button>
+          <button type="button" class="seg" data-fmt="bracket">[1/N] 🔒</button>
+          <button type="button" class="seg" data-fmt="spool">1/ 🧵 🔒</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Viral Hook / CTA Templates <span class="hint">(🔒 = Pro)</span></label>
+        <div class="template-grid" id="templateGrid"></div>
+      </div>
+
+      <div class="control-group pro-toggle-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="hideCredit" />
+          <span>Remove final-tweet credit <span class="pro-pill">PRO</span></span>
+        </label>
+      </div>
+
+      <div class="bulk-actions">
+        <button type="button" class="btn-secondary" id="copyAllBtn">Copy Full Thread <span class="pro-pill-inline" id="copyAllTag">PRO</span></button>
+        <button type="button" class="btn-secondary" id="exportMdBtn">Export .md <span class="pro-pill-inline" id="exportMdTag">PRO</span></button>
+      </div>
+    </section>
+
+    <!-- Right Split Preview -->
+    <section class="panel preview-pane">
+      <div class="preview-header">
+        <div>
+          <span class="preview-label">Live Thread Preview</span>
+          <span class="preview-sub" id="threadSummary">0 posts · All within 280 weighted limit</span>
+        </div>
+        <div class="preview-header-actions">
+          <button type="button" class="btn-link" id="resetChecksBtn">Reset checks</button>
+          <span class="status-toast" id="statusToast"></span>
+        </div>
+      </div>
+
+      <div class="tweets-list" id="tweetsList"></div>
+    </section>
+  </main>
+
+  <!-- Hidden canvas for 2x PNG tweet card export -->
+  <canvas id="exportCanvas" width="1200" height="675" class="hidden"></canvas>
+
+  <!-- Pro License Modal -->
+  <div class="modal-backdrop hidden" id="licenseModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Unlock ThreadSplit Pro ($9 Lifetime)</h3>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+      <p class="modal-desc">
+        One-time $9 payment. No monthly SaaS fees. Everything runs 100% privately in your browser.
+      </p>
+      <ul class="pro-perks">
+        <li>✓ Remove the subtle final-tweet credit</li>
+        <li>✓ Unlock [1/N] and 1/ 🧵 numbering styles</li>
+        <li>✓ 5 proven X viral hook &amp; CTA starter templates</li>
+        <li>✓ 1-click Copy Full Thread &amp; Export Markdown (.md)</li>
+        <li>✓ Export any tweet as a crisp 1200×675 PNG card</li>
+      </ul>
+      <div class="control-group">
+        <label for="licenseKeyInput">Enter Gumroad License Key</label>
+        <input id="licenseKeyInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="verifyKeyBtn">Activate Pro</button>
+        <a class="btn-secondary" id="modalBuyLink" href="https://wshuai4.gumroad.com/l/threadsplit-pro" target="_blank" rel="noopener">Get License Key ($9)</a>
+      </div>
+      <p class="modal-msg" id="licenseMsg"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>100% browser-side, your drafts never leave your device. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/snapcard-studio/" target="_blank" rel="noopener">SnapCard Studio</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
